@@ -1,11 +1,11 @@
 {
   "dataset": "cities2-docs",
   "source": "Cities: Skylines II Wiki text corpus transformed for Cities2-MCP retrieval",
-  "generated_at": "2026-11-11T03:44:42.629207+00:00",
-  "current_game_version": "1.6.4f1",
+  "generated_at": "2026-12-05T23:57:52.935027+00:00",
+  "current_game_version": "1.7.0f1",
   "steam_app_id": "949230",
-  "page_count": 147,
-  "chunk_count": 1286,
+  "page_count": 148,
+  "chunk_count": 1320,
   "paths": {
     "pages_jsonl": "index/pages.jsonl",
     "chunks_jsonl": "index/chunks.jsonl"

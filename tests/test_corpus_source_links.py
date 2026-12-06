@@ -59,6 +59,18 @@ class CorpusSourceLinkTests(unittest.TestCase):
                 if match:
                     versions.append((tuple(int(part) for part in match.groups()), str(section)))
 
+        # Single-release pages such as Patch 1.7 can omit version headings.
+        # The Patches table lists the full version beside its release date.
+        release_row = re.compile(r"^(\d+\.\d+\.\d+f\d+)\s+\d{4}-\d{2}-\d{2}\b", re.MULTILINE)
+        for line in (CORPUS / "index" / "chunks.jsonl").read_text(encoding="utf-8").splitlines():
+            chunk = json.loads(line)
+            if chunk["page_id"] != "patches":
+                continue
+            for version in release_row.findall(chunk["text"]):
+                match = pattern.fullmatch(version)
+                if match:
+                    versions.append((tuple(int(part) for part in match.groups()), version))
+
         self.assertTrue(versions, "bundled patch index did not contain any game versions")
         self.assertEqual(manifest.get("current_game_version"), max(versions)[1])
 
